@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Subtitle Studio</title>
+</head>
+<body>
+
+<h1>AI Subtitle Studio</h1>
+
+<p>Paste Video Link (Google Drive / Dropbox)</p>
+<input type="text" id="videoLink" placeholder="Video link here">
+
+<button onclick="generateSubtitle()">Generate Subtitle</button>
+
+<h3>Preview Subtitle</h3>
+<textarea id="subtitlePreview" rows="10" cols="50"></textarea>
+
+<br><br>
+<button onclick="downloadSRT()">Download SRT</button>
+
+<script>
+function generateSubtitle(){
+    const link = document.getElementById('videoLink').value;
+    document.getElementById('subtitlePreview').value = 
+        "Processing video at " + link + " via free AI server...";
+    // Later: Send link to server → AI generate → translate → show result
+}
+
+function downloadSRT(){
+    const text = document.getElementById('subtitlePreview').value;
+    const blob = new Blob([text], {type: 'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'subtitle.srt';
+    a.click();
+}
+</script>
+
+</body>
+</html>
